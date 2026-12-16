@@ -5,3 +5,5 @@ Input: the currently open scene. Output: one JSON file per scene, written into p
 Rules: read-only (the script must never modify the scene), deterministic (the same scene gives the same JSON), and normalized (rounded floats, no object IDs, sorted lists).
 
 Out of scope: mesh geometry, skin weights, materials.
+
+
