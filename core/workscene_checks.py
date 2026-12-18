@@ -13,3 +13,15 @@ def check_take_names(names):
         return CheckResult(TAKE_NAMES_CHECK, True, "No take name contains whitespace.")
     listed = ", ".join('"%s"' % name for name in offenders)
     return CheckResult(TAKE_NAMES_CHECK, False, "Take names contain whitespace: %s" % listed)
+
+
+FRAME_RATE_CHECK = "C1 frame rate"
+FPS_TOLERANCE = 0.001
+
+
+def check_frame_rate(actual_fps, expected_fps):
+    """C1: the scene frame rate must equal the expected one (29.97 is not 30)."""
+    if abs(actual_fps - expected_fps) <= FPS_TOLERANCE:
+        return CheckResult(FRAME_RATE_CHECK, True, "Frame rate is %g fps." % expected_fps)
+    return CheckResult(FRAME_RATE_CHECK, False,
+                       "Frame rate is %g fps, expected %g fps." % (actual_fps, expected_fps))

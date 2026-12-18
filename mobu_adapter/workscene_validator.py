@@ -1,20 +1,24 @@
 # mobu_adapter/workscene_validator.py -- runs the work-scene checks on the open
 # scene and reports the results. Check-only: never modifies the scene.
 #
-# No code runs at import. Call run(). Set OUTPUT_PATH first to also write the
-# report to a text file.
+# No code runs at import. Set CONFIG_PATH (required) and optionally OUTPUT_PATH,
+# then call run().
 
+from core.config import load_config
 from core.report import format_report
-from core.workscene_checks import check_take_names
-from mobu_adapter.workscene_adapter import read_take_names
+from core.workscene_checks import check_frame_rate, check_take_names
+from mobu_adapter.workscene_adapter import read_frame_rate, read_take_names
 
 # ---- settings (override before calling run()) ----
+CONFIG_PATH = None   # e.g. r"C:\ai_solutions\mobu-rig-validator\config\workscene.json"
 OUTPUT_PATH = None   # e.g. r"C:\ai_solutions\mobu-rig-validator\logs\workscene_report.txt"
 # --------------------------------------------------
 
 
 def run():
+    config = load_config(CONFIG_PATH)     # raises ConfigError with a clear message
     results = [
+        check_frame_rate(read_frame_rate(), config["expected_fps"]),
         check_take_names(read_take_names()),
     ]
     text = format_report(results)
