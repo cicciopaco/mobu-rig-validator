@@ -25,9 +25,10 @@ What was wrong: hallucinated method / outdated API / wrong convention /
 wrong assumption / other.
 
 ## Timing log
-| Task                                              | My estimate by hand (hh:mm) | Actual time with AI (hh:mm) | Review cycles | Notes                                                            |
-|---------------------------------------------------|-----------------------------|-----------------------------|---------------|------------------------------------------------------------------|
-| C3 take-name check (tests, code, adapter, runner) | 06:00                       | 02:00                       | 0             | Worked first run in MotionBuilder; tests written before the code |
-| C1 frame-rate check and config file               | 06:00                       | 01:30                       | 1             | Worked first run in MotionBuilder; tests written before the code |
-| C2 Bound meshes group containment                 | 04:00                       | 01:30                       | 1             | Worked second run in MotionBuilder; tests written before the code|
+| Task                                                              | My estimate by hand (hh:mm) | Actual time with AI (hh:mm) | Review cycles | Notes                                                            |
+|-------------------------------------------------------------------|-----------------------------|-----------------------------|---------------|------------------------------------------------------------------|
+| C3 take-name check (tests, code, adapter, runner)                 | 06:00                       | 02:00                       | 0             | Worked first run in MotionBuilder; tests written before the code |
+| C1 frame-rate check and config file                               | 06:00                       | 01:30                       | 1             | Worked first run in MotionBuilder; tests written before the code |
+| C2 Bound meshes group containment                                 | 04:00                       | 01:30                       | 1             | Worked second run in MotionBuilder; tests written before the code|
+| C2 Bound changed C2 specific: bound mesh can be only in one group | 02:00                       | 00:30                       | 1             | Worked second run in MotionBuilder; tests written before the code|
 
