@@ -4,6 +4,8 @@
 
 from pyfbsdk import FBPlayerControl, FBSystem
 
+from core.values import as_bool
+
 NOT_MESH_CLASSES = ("FBModelSkeleton", "FBModelNull", "FBModelMarker")
 
 
@@ -36,9 +38,9 @@ def read_groups():
     for group in FBSystem().Scene.Groups:
         groups.append({
             "name": str(group.LongName),
-            "show": bool(group.Show.Data),
-            "pickable": bool(group.Pickable.Data),
-            "transformable": bool(group.Transformable.Data),
+            "show": as_bool(group.Show),
+            "pickable": as_bool(group.Pickable),
+            "transformable": as_bool(group.Transformable),
             "members": [str(member.LongName) for member in group.Items],
         })
     return groups
@@ -51,6 +53,6 @@ def read_bound_meshes():
         if type(model).__name__ in NOT_MESH_CLASSES:
             continue
         flag = getattr(model, "SkeletonDeformable", None)
-        if flag is not None and bool(flag.Data):
+        if as_bool(flag):
             names.append(str(model.LongName))
     return names
