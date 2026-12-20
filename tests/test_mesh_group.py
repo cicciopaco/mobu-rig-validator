@@ -71,9 +71,41 @@ class TestCheckMeshGroup(unittest.TestCase):
         result = check_mesh_group([group(members=MESHES + ["some_prop"])], MESHES, NAME)
         self.assertTrue(result.passed)
 
-    def test_a_mesh_may_also_belong_to_other_groups(self):
+    def test_a_bound_mesh_in_another_group_fails_and_the_group_is_named(self):
         other = group(name="proxy", members=["Alpha_Surface"])
+        result = check_mesh_group([other, group()], MESHES, NAME)
+        self.assertFalse(result.passed)
+        self.assertIn("Alpha_Surface", result.message)
+        self.assertIn("proxy", result.message)
+        self.assertNotIn("Alpha_Joints", result.message)
+
+    def test_every_other_group_of_a_mesh_is_listed_in_alphabetical_order(self):
+        groups = [group(), group(name="selection", members=["Alpha_Surface"]),
+                  group(name="proxy", members=["Alpha_Surface", "Alpha_Joints"])]
+        result = check_mesh_group(groups, MESHES, NAME)
+        self.assertLess(result.message.index("proxy"), result.message.index("selection"))
+        self.assertLess(result.message.index("Alpha_Joints"), result.message.index("Alpha_Surface"))
+
+    def test_a_model_that_is_not_a_bound_mesh_may_be_in_other_groups(self):
+        other = group(name="proxy", members=["some_prop"])
         self.assertTrue(check_mesh_group([other, group()], MESHES, NAME).passed)
+
+    def test_an_empty_other_group_is_fine(self):
+        self.assertTrue(check_mesh_group([group(name="proxy", members=[]), group()], MESHES, NAME).passed)
+
+    def test_missing_from_the_group_and_in_another_group_are_both_reported(self):
+        groups = [group(name="proxy", members=["Alpha_Joints"]), group(members=["Alpha_Surface"])]
+        result = check_mesh_group(groups, MESHES, NAME)
+        self.assertFalse(result.passed)
+        self.assertIn("not in group", result.message)
+        self.assertIn("also in other groups", result.message)
+
+    def test_problems_are_reported_in_a_fixed_order(self):
+        groups = [group(name="proxy", members=["Alpha_Surface"]),
+                  group(members=[], pickable=True)]
+        text = check_mesh_group(groups, MESHES, NAME).message
+        self.assertLess(text.index("not in group"), text.index("also in other groups"))
+        self.assertLess(text.index("also in other groups"), text.index("pickable"))
 
     def test_each_wrong_flag_fails_and_is_named(self):
         cases = (("show", False, "visible"),

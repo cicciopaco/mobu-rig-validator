@@ -38,22 +38,26 @@ so that it matches the project specifications.
 
 **Story:** As an animator, I want every mesh bound to the skeleton of my work
 scene to be in one group named `character mesh`, which is shown, not pickable
-and not transformable, so that I can hide them conveniently with one click.
+and not transformable, so that *(add your reason here: it was not in the
+original story)*.
 
 **Acceptance:**
 - All meshes bound to the skeleton are members of the group named exactly
   `character mesh` (case-sensitive; the name comes from the config).
 - Exactly one group has that name. A different case (`Character Mesh`) fails.
 - The group is visible, not pickable, not transformable.
-- A mesh may also belong to other groups. Other members of the group that are
-  not bound meshes are ignored.
+- A bound mesh must belong to that group and to no other group.
+- The check places no requirement on models that are not bound meshes, whether
+  they are in the group or elsewhere.
 - A scene with no bound meshes needs no group.
 - "Bound mesh" means a model whose `SkeletonDeformable` flag is on.
-- A failure names the missing meshes and the wrong flags.
+- A failure names the missing meshes, the bound meshes that are also in other
+  groups (with those groups), and the wrong flags.
 
 **Ground truth:** the oracle scene (pass); a scene whose group is pickable (fail);
 a scene with only unbound meshes (pass, no group required). Not yet run in
-MotionBuilder: the scene whose group is empty with both meshes outside it.
+MotionBuilder: the scene whose group is empty with both meshes outside it, and
+a scene in which a bound mesh is also in a second group (to be built).
 
 **Priority:** must
 
@@ -86,6 +90,8 @@ requirement.
 - The group name is `character mesh` in lower case. An earlier draft used
   `Character Mesh`; that was dropped.
 - The frame rate must be exactly the expected value (within 0.001).
+- A bound mesh may be in only one group. Changed after the first version, which
+  allowed meshes to be in other groups as well.
 - Checks are plain functions on plain data, so they run and are tested without MotionBuilder.
 
 ## Out of scope for now

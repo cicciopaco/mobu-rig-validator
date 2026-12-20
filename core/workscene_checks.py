@@ -31,8 +31,8 @@ MESH_GROUP_CHECK = "C2 mesh group"
 
 
 def check_mesh_group(groups, bound_meshes, expected_name):
-    """C2: all bound meshes sit in one group with the exact expected name,
-    and that group is visible, not pickable and not transformable.
+    """C2: every bound mesh is in the group with the exact expected name and in
+    no other group, and that group is visible, not pickable and not transformable.
 
     groups: list of dicts with keys name, show, pickable, transformable, members.
     bound_meshes: names of the meshes bound to the skeleton.
@@ -62,6 +62,17 @@ def check_mesh_group(groups, bound_meshes, expected_name):
     missing = [name for name in bound if name not in members]
     if missing:
         problems.append('Bound meshes not in group "%s": %s' % (expected_name, ", ".join(missing)))
+    elsewhere = {}
+    for other in groups:
+        if other is group:
+            continue
+        for name in bound:
+            if name in other["members"]:
+                elsewhere.setdefault(name, set()).add(other["name"])
+    if elsewhere:
+        listed = ", ".join("%s (%s)" % (name, ", ".join(sorted(elsewhere[name])))
+                           for name in sorted(elsewhere))
+        problems.append("Bound meshes also in other groups: %s" % listed)
     if not group["show"]:
         problems.append('Group "%s" must be visible (Show is off)' % expected_name)
     if group["pickable"]:
@@ -73,5 +84,5 @@ def check_mesh_group(groups, bound_meshes, expected_name):
 
     noun = "mesh is" if len(bound) == 1 else "meshes are"
     return CheckResult(MESH_GROUP_CHECK, True,
-                       'All %d bound %s in group "%s", which is visible, not pickable '
-                       'and not transformable.' % (len(bound), noun, expected_name))
+                       'All %d bound %s in group "%s" and in no other group; the group is '
+                       'visible, not pickable and not transformable.' % (len(bound), noun, expected_name))
