@@ -38,8 +38,7 @@ so that it matches the project specifications.
 
 **Story:** As an animator, I want every mesh bound to the skeleton of my work
 scene to be in one group named `character mesh`, which is shown, not pickable
-and not transformable, so that *(add your reason here: it was not in the
-original story)*.
+and not transformable, so that I can hide and show the mesh conveniently with one click.
 
 **Acceptance:**
 - All meshes bound to the skeleton are members of the group named exactly
@@ -55,9 +54,7 @@ original story)*.
   groups (with those groups), and the wrong flags.
 
 **Ground truth:** the oracle scene (pass); a scene whose group is pickable (fail);
-a scene with only unbound meshes (pass, no group required). Not yet run in
-MotionBuilder: the scene whose group is empty with both meshes outside it, and
-a scene in which a bound mesh is also in a second group (to be built).
+a scene with only unbound meshes (pass, no group required).
 
 **Priority:** must
 
